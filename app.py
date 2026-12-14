@@ -8,6 +8,8 @@ lop = [
 
 
 def dang_ky(ma_lop, ma_sv):
+    if not ma_sv:
+        return False
     for item in lop:
         if item["ma"] == ma_lop:
             if len(item["ds_sv"]) >= item["si_so"]:
