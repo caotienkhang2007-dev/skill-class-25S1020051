@@ -26,6 +26,7 @@ def dang_ky(ma_lop, ma_sv):
 
 def xem_lop():
     tong = 0
+    print("DANH SÁCH LỚP KỸ NĂNG")
 
     for item in lop:
         so_sv = len(item["ds_sv"])
