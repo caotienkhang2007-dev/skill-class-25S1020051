@@ -25,8 +25,20 @@ def dang_ky(ma_lop, ma_sv):
 
 
 def xem_lop():
-    pass
+    tong = 0
+    print("DANH SÁCH LỚP KỸ NĂNG")
 
+    for item in lop:
+        so_sv = len(item["ds_sv"])
+
+        print("Mã lớp:", item["ma"])
+        print("Tên lớp:", item["ten"])
+        print("Số sinh viên:", so_sv)
+        print("Sĩ số:", item["si_so"])
+
+        tong += so_sv * HOC_PHI
+
+    return tong
 
 def chuyen_lop(ma_sv, lop_cu, lop_moi):
     pass
