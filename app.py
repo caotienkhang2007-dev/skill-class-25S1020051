@@ -38,11 +38,38 @@ def xem_lop():
 
         tong += so_sv * HOC_PHI
 
-    return tong
-
 def chuyen_lop(ma_sv, lop_cu, lop_moi):
-    pass
+    if not ma_sv or not lop_cu or not lop_moi:
+        return False
 
+    if not isinstance(ma_sv, str):
+        return False
 
-if __name__ == "__main__":
-    print("Đăng ký lớp kỹ năng")
+    if lop_cu == lop_moi:
+        return False
+
+    cu = None
+    moi = None
+
+    for item in lop:
+        if item["ma"] == lop_cu:
+            cu = item
+        if item["ma"] == lop_moi:
+            moi = item
+
+    if cu is None or moi is None:
+        return False
+
+    if ma_sv not in cu["ds_sv"]:
+        return False
+
+    if ma_sv in moi["ds_sv"]:
+        return False
+
+    if len(moi["ds_sv"]) >= moi["si_so"]:
+        return False
+
+    cu["ds_sv"].remove(ma_sv)
+    moi["ds_sv"].append(ma_sv)
+
+    return True
